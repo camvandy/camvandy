@@ -39,6 +39,25 @@ jobs:
           token: ${{ secrets.GITHUB_TOKEN }}
           fail_on_error: true
 
+      # shadow_red text is unreadable on GitHub's dark theme, so dark mode gets its own colors
+      - name: Generate stats card (dark)
+        uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
+        with:
+          card: stats
+          options: username=${{ github.repository_owner }}&hide_border=false&show_icons=true&include_all_commits=true&bg_color=00000000&title_color=F75454&icon_color=F75454&text_color=C9D1D9&ring_color=F75454&border_color=8B2C2C
+          path: profile/stats-dark.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fail_on_error: true
+
+      - name: Generate top languages card (dark)
+        uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
+        with:
+          card: top-langs
+          options: username=${{ github.repository_owner }}&hide_border=false&layout=compact&bg_color=00000000&title_color=F75454&text_color=C9D1D9&border_color=8B2C2C
+          path: profile/top-langs-dark.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fail_on_error: true
+
       - name: Commit cards
         run: |
           git config user.name "github-actions[bot]"
